@@ -1,0 +1,100 @@
+Slot 0:
+Metadata version: 10.2
+Metadata size: 1232 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: product_a
+  Group: main_a
+  Attributes: readonly,updated
+  Extents:
+    0 .. 5181487 linear super 2048
+    5181488 .. 5181495 linear super 5185288
+------------------------
+  Name: system_a
+  Group: main_a
+  Attributes: readonly,updated
+  Extents:
+    0 .. 4592583 linear super 5185536
+    4592584 .. 4592591 linear super 5183536
+    4592592 .. 4594215 linear super 5183552
+    4594216 .. 4594263 linear super 5185216
+    4594264 .. 4594407 linear super 5185296
+------------------------
+  Name: vendor_a
+  Group: main_a
+  Attributes: readonly,updated
+  Extents:
+    0 .. 961663 linear super 10117120
+    961664 .. 961671 linear super 5183544
+    961672 .. 961711 linear super 5185176
+    961712 .. 961735 linear super 5185264
+    961736 .. 961759 linear super 5185448
+    961760 .. 961767 linear super 5185440
+    961768 .. 961831 linear super 5185472
+    961832 .. 961879 linear super 9778120
+------------------------
+  Name: product_a-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 90639 linear super 9778168
+------------------------
+  Name: system_a-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 248311 linear super 9868808
+    248312 .. 374439 linear super 11078784
+------------------------
+  Name: vendor_a-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 40327 linear super 11204912
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 5183536: product_a (5181488 sectors)
+super: 5183536 .. 5183544: system_a (8 sectors)
+super: 5183544 .. 5183552: vendor_a (8 sectors)
+super: 5183552 .. 5185176: system_a (1624 sectors)
+super: 5185176 .. 5185216: vendor_a (40 sectors)
+super: 5185216 .. 5185264: system_a (48 sectors)
+super: 5185264 .. 5185288: vendor_a (24 sectors)
+super: 5185288 .. 5185296: product_a (8 sectors)
+super: 5185296 .. 5185440: system_a (144 sectors)
+super: 5185440 .. 5185448: vendor_a (8 sectors)
+super: 5185448 .. 5185472: vendor_a (24 sectors)
+super: 5185472 .. 5185536: vendor_a (64 sectors)
+super: 5185536 .. 9778120: system_a (4592584 sectors)
+super: 9778120 .. 9778168: vendor_a (48 sectors)
+super: 9778168 .. 9868808: product_a-cow (90640 sectors)
+super: 9868808 .. 10117120: system_a-cow (248312 sectors)
+super: 10117120 .. 11078784: vendor_a (961664 sectors)
+super: 11078784 .. 11204912: system_a-cow (126128 sectors)
+super: 11204912 .. 11245240: vendor_a-cow (40328 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 5905580032 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main_a
+  Maximum size: 5903482880 bytes
+  Flags: none
+------------------------
+  Name: cow
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
