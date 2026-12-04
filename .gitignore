@@ -11,9 +11,10 @@ da_files/*.rar
 da_files/*.zip
 da_files/*.7z
 da_files/*.auth
+da_files/*.url
 da_files/extracted/
 
 # Local diagnostic logs (keep directory via .gitkeep)
 evidence/logs/*.log
 evidence/logs/*.txt
-logs/
+/logs/

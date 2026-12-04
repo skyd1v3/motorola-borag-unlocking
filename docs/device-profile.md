@@ -18,19 +18,22 @@ Datos verificados por ADB en solo lectura el 2026-12-04 (snapshot completo en `e
 | Fingerprint | `motorola/borag_retail/borag:12/SOVS32.121-56-47/67eca:user/release-keys` |
 | Security Patch | `2024-11-05` |
 | Bootloader | `borag_retail-33ed6e2-20240508154037-20241026000330` |
+| Kernel Stock | `4.19.191-g8fdf588337fb-dirty` (`aarch64`, Android Clang 11.0.1; incluye `CONFIG_USB_F_HID=y` y `CONFIG_USB_CONFIGFS_F_HID=y`, ver `evidence/kernel-config-stock.txt`) |
 | TEE | Trustonic (`ro.hardware.gatekeeper=trustonic`) |
 
 ## Estado de Seguridad y Arranque
 
-| Propiedad | Valor | Significado |
-|---|---|---|
-| `ro.boot.flash.locked` | `1` | Bootloader bloqueado |
-| `ro.boot.vbmeta.device_state` | `locked` | AVB 1.2 enforcing (`verifiedbootstate=green`) |
-| `ro.boot.securefuse` | `true` | Secure Boot (SBC) activo en eFuse |
-| `sys.oem_unlock_allowed` | `1` | Toggle "Desbloqueo OEM" habilitado en Android |
-| `ro.boot.boot_mode` | `0,NORMAL` | Arrancado en modo normal |
-| `ro.boot.boot_reason` | `31,LONG_POWKEY` | Último reinicio forzado por botón Power largo (típico al salir de Preloader colgado) |
-| `ro.boot.slot_suffix` | `_a` | Slot activo A |
+Snapshots: stock en `evidence/adb-device-snapshot.txt`, post-desbloqueo verificado en `evidence/adb-unlocked-snapshot.txt`.
+
+| Propiedad | Stock (inicial) | Actual (desbloqueado) | Significado |
+|---|---|---|---|
+| `ro.boot.flash.locked` | `1` | **`0`** | Bootloader desbloqueado |
+| `ro.boot.vbmeta.device_state` | `locked` | **`unlocked`** | Estado AVB 1.2 desbloqueado |
+| `ro.boot.verifiedbootstate` | `green` | **`orange`** | Aviso Orange State activo |
+| `ro.boot.veritymode` | `enforcing` | `enforcing` | dm-verity aún activo en `vbmeta_a` (`flags=0x0`) |
+| `ro.boot.securefuse` | `true` | `true` | Secure Boot (SBC) activo en eFuse |
+| `sys.oem_unlock_allowed` | `1` | `1` | Toggle "Desbloqueo OEM" habilitado en Android |
+| `ro.boot.slot_suffix` | `_a` | `_a` | Slot activo A |
 
 ## Hallazgo Clave en la Tabla de Particiones
 
@@ -39,7 +42,7 @@ A diferencia de los dispositivos **Motorola MTK CID** (donde existe una partici�
 - Presentes: `seccfg` (`mmcblk0p11`), `sec1` (`mmcblk0p13`), `proinfo` (`mmcblk0p14`), `efuse` (`mmcblk0p15`), `lk_a/b`, `boot_a/b`, `vendor_boot_a/b`, `dtbo_a/b`, `vbmeta_a/b`, `vbmeta_system_a/b`, `vbmeta_vendor_a/b`, `tee_a/b`, `preloader_raw_a/b`, `para`, `boot_para`, `frp`, `persist`, `nvram`, `nvdata`, `nvcfg`, `super`, `userdata`.
 - Ausente: `cid`.
 
-Esto confirma que el Moto E22 (`borag`) es un modelo **MTK ODM/Legacy** (coherente con `bootloader-unlock-wall-of-shame`), por lo que el estado de desbloqueo del bootloader sigue la arquitectura estándar de MediaTek basada en `seccfg` (a confirmar tras volcar e inspeccionar `lk_a`).
+Esto confirmó que el Moto E22 (`borag`) es un modelo **MTK ODM (Ontim)** cuyo desbloqueo depende de `seccfg` v4 + el byte de control `proinfo[0xcd9]` (`'a'` → `'b'`), verificado en [ontim-lk-unlock-analysis.md](ontim-lk-unlock-analysis.md).
 
 ## Referencias Cruzadas
 

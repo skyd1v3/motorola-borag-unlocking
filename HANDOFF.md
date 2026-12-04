@@ -19,47 +19,35 @@ Workspace: `motorola-borag-unlocking`
      - **`0x48028fcc`** (llamada en arranque desde `0x480251e2`): si `seccfg` está desbloqueado (`0x48070aac == 1`), llama a **`0x48029804`** que lee **1 byte en `proinfo[0xcd9]`**.
      - Si `proinfo[0xcd9] == 'a'` (`0x61`, valor de fábrica verificado en `dumps/stock-20261204-151931/proinfo.bin`), imprime `"lock device ..."` y **re-bloquea automáticamente `seccfg`** (`bl 0x4806f238`).
      - En el flujo legítimo de desbloqueo de LK (`0x48031738..0x48031746`), tras desbloquear `seccfg`, LK llama a **`0x48029840`** para escribir **`'b'` (`0x62`)** en **`proinfo[0xcd9]`** (1 solo byte, sin checksum).
-5. **Imagen parcheada de `proinfo` YA GENERADA y verificada:**
-   - Archivo: `dumps/proinfo_unlocked.bin` (3,145,728 bytes, SHA-256 `0d57c633b0170c383c1a07735d21b5415725c400c26dc5b7d7c92d1f02c494bf`).
-   - Diferencia exacta contra stock `proinfo.bin` (`db94868dd05e2f39c5455ce184d8458cd4916fc2fbcfed055bb2a5ec3dee5984`): **exactamente 1 byte** en offset `0xcd9`: `0x61 ('a') → 0x62 ('b')`.
-   - Todavía **NO** se escribió a la eMMC (el intento previo en VM se cortó en Stage 1 por duplicación SPICE antes de escribir nada).
+5. **Imagen parcheada de `proinfo` escrita y `seccfg` v4 desbloqueado en el host (COMPLETADO):**
+   - `dumps/proinfo_unlocked.bin` (3,145,728 bytes, SHA-256 `0d57c633b0170c383c1a07735d21b5415725c400c26dc5b7d7c92d1f02c494bf`, diff exacto de 1 byte en `0xcd9`: `0x61 -> 0x62`) escrita exitosamente vía `./scripts/unlock-borag.sh step1` (`15.5 MB/s`, sector `512000`).
+   - `seccfg` v4 desbloqueado exitosamente vía `./scripts/unlock-borag.sh step2` (`SecCfgV4 - hwtype found: V4`, `Successfully wrote seccfg.`).
+   - **Verificado por ADB** (`evidence/adb-unlocked-snapshot.txt`):
+     - `ro.boot.flash.locked = 0`
+     - `ro.boot.vbmeta.device_state = unlocked`
+     - `ro.boot.verifiedbootstate = orange`
+6. **Hallazgo clave en el kernel stock (`evidence/kernel-config-stock.txt`):**
+   - Kernel en ejecución: `4.19.191-g8fdf588337fb-dirty` (`aarch64`, Android Clang 11.0.1).
+   - **Ya trae compilados `CONFIG_USB_F_HID=y`, `CONFIG_USB_CONFIGFS_F_HID=y`, `CONFIG_USB_CONFIGFS=y` y `CONFIG_CONFIGFS_FS=y`.**
+   - Para exponer gadgets USB-HID (`/dev/hidg0` / `/dev/hidg1` vía `/config/usb_gadget/g1/functions/hid.usb0`) **no hace falta recompilar el kernel**: basta con acceso root (Magisk sobre `boot_a.bin` + desactivar AVB en `vbmeta_a`).
 
 ---
 
-## 2. Próximos Pasos Exactos en el Host
+## 2. Próximos Pasos (Etapa Post-Desbloqueo)
 
-Asegurarse de que en el host el `.venv` de `tools/mtkclient` esté sincronizado para el host (no el del guest) y que el passthrough USB a la VM esté desactivado:
-
-```bash
-cd /home/skyd1v3/Documents/desarrollos/motorola-borag-unlocking
-```
-
-### Paso 1 — Escribir `proinfo_unlocked.bin` (`proinfo[0xcd9]: 'a' -> 'b'`)
-Con el Moto E22 apagado, ejecutar y enchufar **sin botones** cuando pida `PreLoader VCOM`:
-```bash
-./scripts/unlock-borag.sh step1
-```
-
-### Paso 2 — Desbloquear `seccfg` (v4)
-Desconectar USB, mantener **Power ~12 s** (dejar apagado), ejecutar y enchufar **sin botones**:
-```bash
-./scripts/unlock-borag.sh step2
-```
-
-### Paso 3 — Arrancar y verificar por ADB
-Encender el teléfono (debería mostrar aviso **Orange State**; si pide factory reset, confirmar que no haya datos sin respaldar) y verificar por ADB:
-```bash
-adb shell getprop | grep -E "ro\.boot\.flash\.locked|ro\.boot\.vbmeta\.device_state|ro\.boot\.verifiedbootstate|ro\.boot\.veritymode"
-```
-Esperado:
-- `ro.boot.flash.locked = 0`
-- `ro.boot.vbmeta.device_state = unlocked`
-- `ro.boot.verifiedbootstate = orange`
-
-### Paso 4 (opcional / siguiente etapa)
-- Desactivar verificación AVB en `vbmeta_a` si se va a flashear `boot_a` modificado o GSI.
-- Respaldar también `preloader` crudo de `EMMC_BOOT1` (`mtk.py r preloader dumps/preloader_boot1.bin --parttype boot1 --loader da_files/Moto-E22.bin`).
-- Avanzar hacia el kernel con soporte **USB-HID** (seguimiento de `MotorolaMobilityLLC/kernel-mtk#321` y análisis de `LineageOS/android_kernel_motorola_mt6765` + extracción de `boot_a.bin` / `vendor_boot_a.bin` / `dtbo_a.bin` ya respaldados).
+1. **Verificar acceso `fastboot` desbloqueado:**
+   ```bash
+   adb reboot bootloader
+   fastboot getvar unlocked
+   ```
+2. **Desactivar verificación AVB y flashear `boot_a` con root (Magisk):**
+   - Parchear `dumps/stock-20261204-151931/boot_a.bin` (Android Boot Image v2 con footer `AVBf`) con Magisk.
+   - Desactivar verity/verification en `vbmeta_a` (`flags=0x0` en stock) y flashear `boot_a` parcheado.
+3. **Validar USB-HID Gadget via ConfigFS sobre el kernel stock:**
+   - Con root (`su`), crear `/config/usb_gadget/g1/functions/hid.usb0`, configurar descriptor HID, enlazar a `configs/b.1/` y verificar `/dev/hidg0` en el host.
+4. **Opcional:**
+   - Respaldar `preloader` crudo de `EMMC_BOOT1` (`mtk.py r preloader dumps/preloader_boot1.bin --parttype boot1 --loader da_files/Moto-E22.bin`).
+   - Evaluar compilación de kernel custom solo si se necesitan módulos/drivers adicionales ausentes en `evidence/kernel-config-stock.txt` (ej. adaptadores Wi-Fi externos en modo monitor/inyección).
 
 ## 3. Reversión Completa (si alguna vez se quisiera volver a stock)
 ```bash
