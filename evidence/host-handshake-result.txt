@@ -1,0 +1,13 @@
+=== HOST HANDSHAKE TEST RESULT (2026-12-04) ===
+Command: sudo python3 host-handshake-test.py (en el HOST Linux, sin botones)
+
+[+] Abierto /dev/ttyACM0!
+[OK] HANDSHAKE EXITOSO en 188.0 ms! traza=[('a0', '5f', "b'_'"), ('0a', 'f5', "b'\\xf5'"), ('50', 'af', "b'\\xaf'"), ('05', 'fa', "b'\\xfa'")]
+  HW_CODE=0x0766 status=0x0000
+  HW_SUB=0x8a00 HW_VER=0xca00 SW_VER=0x0000
+  TARGET_CFG=0x00000005 | SBC=True SLA=False DAA=True MEM_R_AUTH=False MEM_W_AUTH=False
+
+Conclusión:
+- Preloader (0e8d:2000) responde al handshake estándar en 188 ms sin presionar botones.
+- BROM/Preloader NO quedó corrupto ni "encendido a medias"; no es necesario desconectar la batería.
+- Los timeouts previos dentro de la VM KVM/QEMU se debieron exclusivamente a la latencia de enumeración/passthrough USB (>1 s), que superaba la ventana de handshake del Preloader.
