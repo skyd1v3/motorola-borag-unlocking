@@ -1,0 +1,245 @@
+=== TIMESTAMP ===
+2026-12-04T17:08:54-03:00
+
+=== DEVICE / LOCK STATE ===
+[ro.boot.flash.locked]: [0]
+[ro.boot.slot_suffix]: [_a]
+[ro.boot.verifiedbootstate]: [orange]
+[ro.boot.veritymode]: [enforcing]
+[ro.boot.veritymode.managed]: [yes]
+[ro.build.fingerprint]: [motorola/borag_retail/borag:12/SOVS32.121-56-47/67eca:user/release-keys]
+
+=== INPUT METHODS (ime list -a) ===
+com.android.inputmethod.latin/.LatinIME:
+  mId=com.android.inputmethod.latin/.LatinIME mSettingsActivityName=com.android.inputmethod.latin.settings.SettingsActivity mIsVrOnly=false mSupportsSwitchingToNextInputMethod=true mInlineSuggestionsEnabled=false mSuppressesSpellChecker=false mShowInInputMethodPicker=true
+  mIsDefaultResId=0x7f040012
+  Service:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    ServiceInfo:
+      name=com.android.inputmethod.latin.LatinIME
+      packageName=com.android.inputmethod.latin
+      labelRes=0x7f0e004b nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=false
+      permission=android.permission.BIND_INPUT_METHOD
+      flags=0x0
+      ApplicationInfo:
+        packageName=com.android.inputmethod.latin
+        labelRes=0x7f0e004b nonLocalizedLabel=null icon=0x7f070098 banner=0x0
+        processName=com.android.inputmethod.latin
+        taskAffinity=com.android.inputmethod.latin
+        uid=10172 flags=0x30e8be44 privateFlags=0x8c001000 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~GDSmhaHTB2LGWVb3blDAeQ==/com.android.inputmethod.latin-Jda9yjcycYFMo6dTK2fB0Q==/base.apk
+        resourceDirs=[]
+        overlayPaths=[/data/resource-cache/com.android.systemui-neutral-3Ma2.frro, /data/resource-cache/com.android.systemui-accent-85fq.frro]
+        seinfo=default:targetSdkVersion=30
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.android.inputmethod.latin
+        deviceProtectedDataDir=/data/user_de/0/com.android.inputmethod.latin
+        credentialProtectedDataDir=/data/user/0/com.android.inputmethod.latin
+        enabled=true minSdkVersion=21 targetSdkVersion=30 versionCode=30 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+
+=== DYNAMIC PARTITIONS (/dev/block/mapper) ===
+total 0
+drwxr-xr-x 3 root root  640 2026-12-04 16:20 .
+drwxr-xr-x 6 root root 2980 2026-12-04 16:20 ..
+drwxr-xr-x 2 root root  620 2026-12-04 16:20 by-uuid
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.adbd@311711002 -> /dev/block/dm-11
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.art@311713000 -> /dev/block/dm-23
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.cellbroadcast@311714040 -> /dev/block/dm-18
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.conscrypt@310911000 -> /dev/block/dm-20
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.extservices@311713010 -> /dev/block/dm-21
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.ipsec@311710010 -> /dev/block/dm-26
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.media.swcodec@311710000 -> /dev/block/dm-10
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.media@311710000 -> /dev/block/dm-15
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.mediaprovider@311723020 -> /dev/block/dm-14
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.neuralnetworks@311610000 -> /dev/block/dm-17
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.os.statsd@311510000 -> /dev/block/dm-16
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.permission@311714010 -> /dev/block/dm-22
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.resolv@311710010 -> /dev/block/dm-24
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.scheduling@310733000 -> /dev/block/dm-19
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.sdkext@311710000 -> /dev/block/dm-13
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.tethering@311714030 -> /dev/block/dm-25
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 com.android.wifi@311711010 -> /dev/block/dm-12
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 pl_a -> /dev/block/dm-27
+lrwxrwxrwx 1 root root   16 2026-12-04 16:20 pl_b -> /dev/block/dm-28
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 product-verity -> /dev/block/dm-8
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 product_a -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 product_a-cow -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 system-verity -> /dev/block/dm-6
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 system_a -> /dev/block/dm-1
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 system_a-cow -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 userdata -> /dev/block/dm-9
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 vendor-verity -> /dev/block/dm-7
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 vendor_a -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2026-12-04 16:20 vendor_a-cow -> /dev/block/dm-5
+
+=== MOUNTS & DISK USAGE ===
+Filesystem      Size Used Avail Use% Mounted on
+/dev/block/dm-6 2.1G 2.1G     0 100% /
+/dev/block/dm-6 2.1G 2.1G     0 100% /
+/dev/block/dm-8 2.4G 2.4G     0 100% /product
+/dev/block/dm-7 462M 460M     0 100% /vendor
+/dev/block/dm-6 2.1G 2.1G     0 100% /
+/dev/block/dm-6 2.1G 2.1G     0 100% /
+
+=== DISABLED PACKAGES ===
+package:com.motorola.motosignature.app
+
+=== ALL PACKAGES WITH PATHS (pm list packages -f) ===
+package:/apex/com.android.apex.cts.shim/app/CtsShim/CtsShim.apk=com.android.cts.ctsshim
+package:/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv/CtsShimPriv.apk=com.android.cts.priv.ctsshim
+package:/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@M_2022_05/GoogleCellBroadcastApp.apk=com.google.android.cellbroadcastreceiver
+package:/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@M_2022_05/GoogleCellBroadcastServiceModule.apk=com.google.android.cellbroadcastservice
+package:/apex/com.android.extservices/priv-app/GoogleExtServices@M_2022_05/GoogleExtServices.apk=com.google.android.ext.services
+package:/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@M_2022_05/MediaProviderGoogle.apk=com.google.android.providers.media.module
+package:/apex/com.android.permission/priv-app/GooglePermissionController@M_2022_05/GooglePermissionController.apk=com.google.android.permissioncontroller
+package:/apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@M_2022_05/ServiceConnectivityResourcesGoogle.apk=com.google.android.connectivity.resources
+package:/apex/com.android.tethering/priv-app/TetheringGoogle@M_2022_05/TetheringGoogle.apk=com.google.android.networkstack.tethering
+package:/apex/com.android.wifi/app/OsuLoginGoogle@M_2022_05/OsuLoginGoogle.apk=com.google.android.hotspot2.osulogin
+package:/apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@M_2022_05/ServiceWifiResourcesGoogle.apk=com.google.android.wifi.resources
+package:/data/app/~~GDSmhaHTB2LGWVb3blDAeQ==/com.android.inputmethod.latin-Jda9yjcycYFMo6dTK2fB0Q==/base.apk=com.android.inputmethod.latin
+package:/product/app/CalculatorGoogle/CalculatorGoogle.apk=com.google.android.calculator
+package:/product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk=com.google.android.modulemetadata
+package:/product/app/DeskClockGoogle/DeskClockGoogle.apk=com.google.android.deskclock
+package:/product/app/GoogleContacts/GoogleContacts.apk=com.google.android.contacts
+package:/product/app/Launcher3Overlay_default/Launcher3Overlay_default.apk=com.ontim.launcher3.overlay
+package:/product/app/WebViewGoogle/WebViewGoogle.apk=com.google.android.webview
+package:/product/overlay/CellBroadcastServiceOverlay.apk=com.android.cellbroadcastservice.overlay
+package:/product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk=com.android.internal.display.cutout.emulation.corner
+package:/product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk=com.android.internal.display.cutout.emulation.double
+package:/product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk=com.android.internal.display.cutout.emulation.hole
+package:/product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk=com.android.internal.display.cutout.emulation.tall
+package:/product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk=com.android.internal.display.cutout.emulation.waterfall
+package:/product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk=com.android.theme.font.notoserifsource
+package:/product/overlay/framework-res__auto_generated_rro_product.apk=android.auto_generated_rro_product__
+package:/product/overlay/GmsConfigOverlayCommon.apk=com.google.android.overlay.gmsconfig.common
+package:/product/overlay/GmsConfigOverlayComms.apk=com.google.android.overlay.gmsconfig.comms
+package:/product/overlay/GmsConfigOverlayGeotz.apk=com.google.android.overlay.gmsconfig.geotz
+package:/product/overlay/GmsConfigOverlayGSA.apk=com.google.android.overlay.gmsconfig.gsa
+package:/product/overlay/GmsConfigOverlayPhotos.apk=com.google.android.overlay.gmsconfig.photos
+package:/product/overlay/GmsConfigOverlaySecondaryLauncher.apk=com.google.android.overlay.gmsconfig.secondarylauncher
+package:/product/overlay/GoogleDocumentsUIOverlay.apk=com.google.android.overlay.modules.documentsui
+package:/product/overlay/GoogleExtServicesConfigOverlay.apk=com.google.android.overlay.modules.ext.services
+package:/product/overlay/GooglePermissionControllerFrameworkOverlay.apk=com.google.android.overlay.modules.permissioncontroller.forframework
+package:/product/overlay/GooglePermissionControllerOverlay.apk=com.google.android.overlay.modules.permissioncontroller
+package:/product/overlay/ModuleMetadataGoogleOverlay.apk=com.google.android.overlay.modules.modulemetadata.forframework
+package:/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk=com.android.internal.systemui.navbar.threebutton
+package:/product/overlay/NavigationBarModeGesturalExtraWideBack/NavigationBarModeGesturalOverlayExtraWideBack.apk=com.android.internal.systemui.navbar.gestural_extra_wide_back
+package:/product/overlay/NavigationBarModeGesturalNarrowBack/NavigationBarModeGesturalOverlayNarrowBack.apk=com.android.internal.systemui.navbar.gestural_narrow_back
+package:/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk=com.android.internal.systemui.navbar.gestural
+package:/product/overlay/NavigationBarModeGesturalWideBack/NavigationBarModeGesturalOverlayWideBack.apk=com.android.internal.systemui.navbar.gestural_wide_back
+package:/product/overlay/OneHandedModeGestural/OneHandedModeGesturalOverlay.apk=com.android.internal.systemui.onehanded.gestural
+package:/product/priv-app/CarrierServices/CarrierServices.apk=com.google.android.ims
+package:/product/priv-app/CarrierSettings/CarrierSettings.apk=com.google.android.carrier
+package:/product/priv-app/CarrierWifi/CarrierWifi.apk=com.google.android.apps.carrier.carrierwifi
+package:/product/priv-app/GoogleDialer/GoogleDialer.apk=com.google.android.dialer
+package:/product/priv-app/ImsServiceEntitlement/ImsServiceEntitlement.apk=com.android.imsserviceentitlement
+package:/product/priv-app/Messages/Messages.apk=com.google.android.apps.messaging
+package:/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk=com.android.settings.intelligence
+package:/system/app/BatteryWarning/BatteryWarning.apk=com.mediatek.batterywarning
+package:/system/app/BluetoothMidiService/BluetoothMidiService.apk=com.android.bluetoothmidiservice
+package:/system/app/BookmarkProvider/BookmarkProvider.apk=com.android.bookmarkprovider
+package:/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk=com.google.android.captiveportallogin
+package:/system/app/CarrierDefaultApp/CarrierDefaultApp.apk=com.android.carrierdefaultapp
+package:/system/app/CertInstaller/CertInstaller.apk=com.android.certinstaller
+package:/system/app/CompanionDeviceManager/CompanionDeviceManager.apk=com.android.companiondevicemanager
+package:/system/app/GoogleExtShared/GoogleExtShared.apk=com.google.android.ext.shared
+package:/system/app/HTMLViewer/HTMLViewer.apk=com.android.htmlviewer
+package:/system/app/KeyChain/KeyChain.apk=com.android.keychain
+package:/system/app/LiveWallpapersPicker/LiveWallpapersPicker.apk=com.android.wallpaper.livepicker
+package:/system/app/LocationEM2/LocationEM2.apk=com.mediatek.lbs.em2.ui
+package:/system/app/lSarService/lSarService.apk=com.lsar.sar.lsarservice
+package:/system/app/mediatek-res/mediatek-res.apk=com.mediatek
+package:/system/app/MotoSignatureApp/MotoSignatureApp.apk=com.motorola.motosignature.app
+package:/system/app/MtkBluetooth/MtkBluetooth.apk=com.android.bluetooth
+package:/system/app/NonFrameworkLbs/NonFrameworkLbs.apk=com.mediatek.gnss.nonframeworklbs
+package:/system/app/OntimCit/OntimCit.apk=com.ontim.cit
+package:/system/app/OntimDolbySound/OntimDolbySound.apk=com.ontim.dolby
+package:/system/app/PacProcessor/PacProcessor.apk=com.android.pacprocessor
+package:/system/app/PrintSpooler/PrintSpooler.apk=com.android.printspooler
+package:/system/app/SecureElement/SecureElement.apk=com.android.se
+package:/system/app/SimAppDialog/SimAppDialog.apk=com.android.simappdialog
+package:/system/app/WallpaperBackup/WallpaperBackup.apk=com.android.wallpaperbackup
+package:/system/framework/framework-res.apk=android
+package:/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk=com.android.backupconfirm
+package:/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk=com.android.providers.blockednumber
+package:/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk=com.android.bips
+package:/system/priv-app/CallLogBackup/CallLogBackup.apk=com.android.calllogbackup
+package:/system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk=com.android.cellbroadcastreceiver
+package:/system/priv-app/CQATest/CQATest.apk=com.motorola.motocit
+package:/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk=com.google.android.documentsui
+package:/system/priv-app/DownloadProvider/DownloadProvider.apk=com.android.providers.downloads
+package:/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk=com.android.providers.downloads.ui
+package:/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk=com.android.dynsystem
+package:/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk=com.android.externalstorage
+package:/system/priv-app/FusedLocation/FusedLocation.apk=com.android.location.fused
+package:/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk=com.google.android.packageinstaller
+package:/system/priv-app/ImsService/ImsService.apk=com.mediatek.ims
+package:/system/priv-app/InputDevices/InputDevices.apk=com.android.inputdevices
+package:/system/priv-app/LocalTransport/LocalTransport.apk=com.android.localtransport
+package:/system/priv-app/LPPeService/LPPeService.apk=com.mediatek.location.lppe.main
+package:/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk=com.android.managedprovisioning
+package:/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk=com.android.providers.media
+package:/system/priv-app/MotoLauncher/MotoLauncher.apk=com.motorola.launcher3
+package:/system/priv-app/MotorolaSettingsProviderExternalPrebuilt/MotorolaSettingsProviderExternalPrebuilt.apk=com.motorola.android.providers.settings
+package:/system/priv-app/MtkCalendarProvider/MtkCalendarProvider.apk=com.android.providers.calendar
+package:/system/priv-app/MtkCapCtrl/MtkCapCtrl.apk=com.mediatek.capctrl.service
+package:/system/priv-app/MtkContactsProvider/MtkContactsProvider.apk=com.android.providers.contacts
+package:/system/priv-app/MtkGbaService/MtkGbaService.apk=com.mediatek.gbaservice
+package:/system/priv-app/MtkMmsService/MtkMmsService.apk=com.android.mms.service
+package:/system/priv-app/MtkSettingsProvider/MtkSettingsProvider.apk=com.android.providers.settings
+package:/system/priv-app/MtkTelecom/MtkTelecom.apk=com.android.server.telecom
+package:/system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk=com.mediatek.telephony
+package:/system/priv-app/MtkTelephonyProvider/MtkTelephonyProvider.apk=com.android.providers.telephony
+package:/system/priv-app/MtkTeleService/MtkTeleService.apk=com.android.phone
+package:/system/priv-app/MtpService/MtpService.apk=com.android.mtp
+package:/system/priv-app/NetworkPermissionConfigGoogle/NetworkPermissionConfigGoogle.apk=com.google.android.networkstack.permissionconfig
+package:/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk=com.google.android.networkstack
+package:/system/priv-app/ONS/ONS.apk=com.android.ons
+package:/system/priv-app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk=com.android.providers.partnerbookmarks
+package:/system/priv-app/ProxyHandler/ProxyHandler.apk=com.android.proxyhandler
+package:/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk=com.android.sharedstoragebackup
+package:/system/priv-app/Shell/Shell.apk=com.android.shell
+package:/system/priv-app/SoundPicker/SoundPicker.apk=com.android.soundpicker
+package:/system/priv-app/Stk1/Stk1.apk=com.android.stk
+package:/system/priv-app/Traceur/Traceur.apk=com.android.traceur
+package:/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk=com.android.providers.userdictionary
+package:/system/priv-app/VpnDialogs/VpnDialogs.apk=com.android.vpndialogs
+package:/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2Gif/Gallery2Gif.apk=com.mediatek.gallerygif
+package:/system/system_ext/app/OntimCamera2/OntimCamera2.apk=com.ontim.camera2
+package:/system/system_ext/priv-app/daxService/daxService.apk=com.dolby.daxservice
+package:/system/system_ext/priv-app/GmsSimProcessor/GmsSimProcessor.apk=com.mediatek.simprocessor
+package:/system/system_ext/priv-app/MtkEmergencyInfo/MtkEmergencyInfo.apk=com.android.emergency
+package:/system/system_ext/priv-app/MtkSettings/MtkSettings.apk=com.android.settings
+package:/system/system_ext/priv-app/MtkSystemUI/MtkSystemUI.apk=com.android.systemui
+package:/system/system_ext/priv-app/MtkWallpaperPicker/MtkWallpaperPicker.apk=com.android.wallpaperpicker
+package:/system/system_ext/priv-app/QuickAccessWallet/QuickAccessWallet.apk=com.android.systemui.plugin.globalactions.wallet
+package:/system/system_ext/priv-app/StorageManager/StorageManager.apk=com.android.storagemanager
+package:/system/system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk=com.android.wallpapercropper
+package:/vendor/app/GoogleNetworkStackResOverlay/GoogleNetworkStackResOverlay.apk=com.google.android.networkstack.overlay
+package:/vendor/app/GoogleTetheringResOverlay/GoogleTetheringResOverlay.apk=com.google.android.networkstack.tethering.overlay
+package:/vendor/app/InProcessTetheringResOverlay/InProcessTetheringResOverlay.apk=com.android.networkstack.tethering.inprocess.overlay
+package:/vendor/app/NetworkStackInProcessResOverlay/NetworkStackInProcessResOverlay.apk=com.android.networkstack.inprocess.overlay
+package:/vendor/app/NetworkStackResOverlay/NetworkStackResOverlay.apk=com.android.networkstack.overlay
+package:/vendor/app/TetheringResOverlay/TetheringResOverlay.apk=com.android.networkstack.tethering.overlay
+package:/vendor/overlay/BoraSystemUIOverlay.apk=com.android.systemui.overlay.common
+package:/vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk=com.mediatek.cellbroadcastuiresoverlay
+package:/vendor/overlay/framework-res__auto_generated_rro_vendor.apk=android.auto_generated_rro_vendor__
+package:/vendor/overlay/FrameworkResCommonOverlay.apk=android.overlay.common
+package:/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk=com.mediatek.FrameworkResOverlayExt
+package:/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk=com.mediatek.frameworkresoverlay
+package:/vendor/overlay/FrameworksResCommonBoraNotch.apk=android.overlay.common.bora
+package:/vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk=com.mediatek.MtkSettingsResOverlay
+package:/vendor/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk=com.mediatek.SettingsProviderResOverlay
+package:/vendor/overlay/SetupWizardResOntim.apk=com.android.setupwizard.overlay.ontim
+package:/vendor/overlay/SystemUIResOverlay/SystemUIResOverlay.apk=com.mediatek.systemuiresoverlay
+package:/vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk=com.android.wifi.mainline.resources.overlay
+package:/vendor/overlay/WifiResOverlay/WifiResOverlay.apk=com.android.wifi.resources.overlay
