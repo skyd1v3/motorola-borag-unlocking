@@ -4,8 +4,13 @@ tools/
 __pycache__/
 *.pyc
 
-# Raw partition dumps, firmware archives, and downloaded vendor DA archives
+# Raw partition dumps, firmware archives, build dirs, private AVB keys, and APKs
 dumps/
+work/
+out/
+keys/
+apks/*.apk
+apks/*.idsig
 da_files/*.bin
 da_files/*.rar
 da_files/*.zip
