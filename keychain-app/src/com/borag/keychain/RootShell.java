@@ -9,7 +9,7 @@ import java.io.InputStreamReader;
  */
 public final class RootShell {
 
-    private static String findSu() {
+    public static String findSu() {
         String[] candidates = new String[] {
                 "/debug_ramdisk/su",
                 "/sbin/su",

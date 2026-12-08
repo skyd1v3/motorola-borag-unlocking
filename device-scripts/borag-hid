@@ -199,8 +199,8 @@ setprop sys.borag.hid "$MODE" 2>/dev/null || true
 sleep 1
 DEV="$(find_hidg || true)"
 if [ -n "$DEV" ]; then
-    chmod 0666 "$DEV"
-    echo "[+] SUCCESS: $DEV ready (mode=$MODE)"
+    chmod 0600 "$DEV"
+    echo "[+] SUCCESS: $DEV ready (mode=$MODE, root-only 0600)"
     ls -la "$DEV"
 else
     echo "[!] /dev/hidg* did not appear."
