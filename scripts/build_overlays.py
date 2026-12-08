@@ -70,7 +70,10 @@ def build_rro(
     for rel_path, content in res_files.items():
         fp = res_dir / rel_path
         fp.parent.mkdir(parents=True, exist_ok=True)
-        fp.write_text(content, encoding="utf-8")
+        if isinstance(content, bytes):
+            fp.write_bytes(content)
+        else:
+            fp.write_text(content, encoding="utf-8")
 
     compiled_zip = ov_dir / "res.zip"
     run([aapt2, "compile", "--dir", str(res_dir), "-o", str(compiled_zip)], env=env)
@@ -125,6 +128,7 @@ def main():
     ap.add_argument("--framework-apk", required=True, help="Extracted borag framework-res.apk")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--work-dir", required=True)
+    ap.add_argument("--default-wallpaper", default=None, help="Optional PNG/JPG to override android drawable/default_wallpaper")
     ap.add_argument("--apktools", default=APKTOOLS_DEFAULT)
     args = ap.parse_args()
 
@@ -157,8 +161,8 @@ def main():
         env=env,
     )
 
-    # 2. SettingsProvider: provisioned OOB (no SetupWizard), Bluetooth OFF, Wi-Fi wakeup OFF,
-    #    70% brightness (179/255), adaptive brightness OFF
+    # 2. SettingsProvider: provisioned OOB (no SetupWizard), Airplane Mode ON + Location OFF from ms 0,
+    #    Bluetooth OFF, Wi-Fi wakeup OFF, 70% brightness (179/255), adaptive brightness OFF
     build_rro(
         name="BoragSettingsProviderOverlay",
         pkg="com.borag.overlay.settingsprovider",
@@ -169,6 +173,8 @@ def main():
                 "<resources>\n"
                 '    <bool name="def_device_provisioned">true</bool>\n'
                 '    <bool name="def_user_setup_complete">true</bool>\n'
+                '    <bool name="def_airplane_mode_on">true</bool>\n'
+                '    <integer name="def_location_mode">0</integer>\n'
                 '    <bool name="def_bluetooth_on">false</bool>\n'
                 '    <bool name="def_wifi_wakeup_enabled">false</bool>\n'
                 '    <bool name="def_screen_brightness_automatic_mode">false</bool>\n'
@@ -183,20 +189,34 @@ def main():
         env=env,
     )
 
-    # 3. Android framework: Dark Mode ON by default (MODE_NIGHT_YES = 2) + 70% initial brightness (179/255)
+    # 3. Android framework: Dark Mode ON by default (MODE_NIGHT_YES = 2) + 70% initial brightness (179/255 & 0.7 float)
+    #    + optional custom default_wallpaper (replaces Motorola stock wallpaper)
+    fw_res_files = {
+        "values/config.xml": (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            "<resources>\n"
+            '    <integer name="config_defaultNightMode">2</integer>\n'
+            '    <integer name="config_screenBrightnessSettingDefault">179</integer>\n'
+            '    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.7</item>\n'
+            "</resources>\n"
+        ),
+    }
+    if args.default_wallpaper:
+        wp_src = Path(args.default_wallpaper)
+        assert wp_src.is_file(), f"Default wallpaper not found: {wp_src}"
+        ext = wp_src.suffix.lower()
+        assert ext in (".png", ".jpg", ".jpeg", ".webp"), f"Unsupported wallpaper ext: {ext}"
+        wp_bytes = wp_src.read_bytes()
+        fw_res_files[f"drawable-nodpi/default_wallpaper{ext}"] = wp_bytes
+        fw_res_files[f"drawable-sw600dp-nodpi/default_wallpaper{ext}"] = wp_bytes
+        fw_res_files[f"drawable-sw720dp-nodpi/default_wallpaper{ext}"] = wp_bytes
+        print(f"[+] Embedding default_wallpaper from {wp_src.name} ({len(wp_bytes):,} bytes)")
+
     build_rro(
         name="BoragFrameworkOverlay",
         pkg="com.borag.overlay.framework",
         target_pkg="android",
-        res_files={
-            "values/config.xml": (
-                '<?xml version="1.0" encoding="utf-8"?>\n'
-                "<resources>\n"
-                '    <integer name="config_defaultNightMode">2</integer>\n'
-                '    <integer name="config_screenBrightnessSettingDefault">179</integer>\n'
-                "</resources>\n"
-            ),
-        },
+        res_files=fw_res_files,
         out_dir=out_dir,
         work_dir=work_dir,
         framework_apk=fw,

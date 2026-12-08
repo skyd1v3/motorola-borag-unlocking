@@ -261,8 +261,22 @@ def preinstall_product(
         files.append((str(bootanim_zip), "/media/bootanimation.zip", 0o644, SELINUX_SYS))
         print(f"  + /media/bootanimation.zip ({bootanim_zip.stat().st_size / (1024*1024):.2f} MiB)")
 
+    # Fail-closed Off-Grid scripts + init .rc + Magisk OOB seed
+    dev_scripts = REPO_ROOT / "device-scripts"
+    if (dev_scripts / "borag-radios").is_file():
+        mkdirs.append(("/bin", 0o755, SELINUX_SYS))
+        files.append((str(dev_scripts / "borag-radios"), "/bin/borag-radios", 0o755, SELINUX_SYS))
+        files.append((str(dev_scripts / "borag-oob-setup.sh"), "/bin/borag-oob-setup.sh", 0o755, SELINUX_SYS))
+        files.append((str(dev_scripts / "borag-offgrid.rc"), "/etc/init/borag-offgrid.rc", 0o644, SELINUX_SYS))
+        magisk_apk = REPO_ROOT / "apks/Magisk-v31.1.apk"
+        if magisk_apk.is_file():
+            mkdirs.append(("/share", 0o755, SELINUX_SYS))
+            mkdirs.append(("/share/borag-oob", 0o755, SELINUX_SYS))
+            files.append((str(magisk_apk), "/share/borag-oob/Magisk.apk", 0o644, SELINUX_SYS))
+        print("  + /bin/borag-radios, /bin/borag-oob-setup.sh, /etc/init/borag-offgrid.rc, /share/borag-oob/Magisk.apk")
+
     edit_ext4.apply_additions(str(img_path), mkdirs, files)
-    print(f"[+] Installed {len(apks)} apps, {len(overlays)} RRO overlays, and custom bootanimation.")
+    print(f"[+] Installed {len(apks)} apps, {len(overlays)} RRO overlays, Off-Grid scripts, and custom bootanimation.")
 
 
 def patch_system_audio_props(img_path: Path, work_dir: Path):
@@ -439,7 +453,10 @@ def main():
             ("Termux", apks_dir / "termux-v0.118.3-arm64-v8a.apk"),
             ("Auxio", apks_dir / "Auxio-v4.1.5.apk"),
             ("AFWall", apks_dir / "AFWall_5.0.0_Free.apk"),
+            ("FossifyNotes", apks_dir / "FossifyNotes-1.7.0.apk"),
         ]
+        if (work_dir / "BoragWallpapers.apk").is_file():
+            preinstall_apks.append(("BoragWallpapers", work_dir / "BoragWallpapers.apk"))
         overlays = sorted((work_dir / "overlays").glob("Borag*.apk"))
         assert len(overlays) == 4, f"Expected 4 Borag*.apk overlays, found {overlays}"
         bootanim = work_dir / "bootanimation.zip"
