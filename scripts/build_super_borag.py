@@ -270,6 +270,8 @@ def preinstall_product(
         files.append((str(dev_scripts / "borag-offgrid.rc"), "/etc/init/borag-offgrid.rc", 0o644, SELINUX_SYS))
         if (dev_scripts / "borag-hid").is_file():
             files.append((str(dev_scripts / "borag-hid"), "/bin/borag-hid", 0o755, SELINUX_SYS))
+        if (dev_scripts / "borag-firewall").is_file():
+            files.append((str(dev_scripts / "borag-firewall"), "/bin/borag-firewall", 0o755, SELINUX_SYS))
         mkdirs.append(("/share", 0o755, SELINUX_SYS))
         mkdirs.append(("/share/borag-oob", 0o755, SELINUX_SYS))
         magisk_apk = REPO_ROOT / "apks/Magisk-v31.1.apk"
@@ -459,7 +461,6 @@ def main():
             ("BinaryEye", apks_dir / "BinaryEye-1.76.1.apk"),
             ("Termux", apks_dir / "termux-v0.118.3-arm64-v8a.apk"),
             ("Auxio", apks_dir / "Auxio-v4.1.5.apk"),
-            ("AFWall", apks_dir / "AFWall_5.0.0_Free.apk"),
             ("FossifyNotes", apks_dir / "FossifyNotes-1.7.0.apk"),
             ("KeePassDX", apks_dir / "KeePassDX-4.6.0-libre.apk"),
         ]
