@@ -327,6 +327,8 @@ def compact_ext4(img_path: Path):
 
 
 def add_hashtree(ext4_path: Path, out_img: Path, part_name: str, avbtool: str):
+    if out_img.exists():
+        out_img.unlink()
     shutil.copyfile(ext4_path, out_img)
     ext4_sz = out_img.stat().st_size
     # Room for sha256 hashtree (~0.8%) + footer + 64 KiB alignment
