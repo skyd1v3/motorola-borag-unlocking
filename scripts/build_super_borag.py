@@ -272,6 +272,8 @@ def preinstall_product(
             files.append((str(dev_scripts / "borag-hid"), "/bin/borag-hid", 0o755, SELINUX_SYS))
         if (dev_scripts / "borag-firewall").is_file():
             files.append((str(dev_scripts / "borag-firewall"), "/bin/borag-firewall", 0o755, SELINUX_SYS))
+        if (dev_scripts / "borag-charge").is_file():
+            files.append((str(dev_scripts / "borag-charge"), "/bin/borag-charge", 0o755, SELINUX_SYS))
         mkdirs.append(("/share", 0o755, SELINUX_SYS))
         mkdirs.append(("/share/borag-oob", 0o755, SELINUX_SYS))
         magisk_apk = REPO_ROOT / "apks/Magisk-v31.1.apk"
@@ -468,6 +470,8 @@ def main():
             preinstall_apks.append(("BoragWallpapers", work_dir / "BoragWallpapers.apk"))
         if (work_dir / "BoragKeychain.apk").is_file():
             preinstall_apks.append(("BoragKeychain", work_dir / "BoragKeychain.apk"))
+        if (work_dir / "BoragBattery.apk").is_file():
+            preinstall_apks.append(("BoragBattery", work_dir / "BoragBattery.apk"))
         overlays = sorted((work_dir / "overlays").glob("Borag*.apk"))
         assert len(overlays) == 4, f"Expected 4 Borag*.apk overlays, found {overlays}"
         bootanim = work_dir / "bootanimation.zip"
