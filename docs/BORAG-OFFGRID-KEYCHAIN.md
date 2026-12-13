@@ -1,4 +1,11 @@
-# `borag` Branch `offgrid-keychain` — Fail-Closed Off-Grid & Keychain Foundation
+# `borag` Branch `offgrid-keychain` — Air-Gap Kernel, Firewall, Battery Guard & Keychain
+
+> **Current Production State (Air-Gap Source-Built Kernel + Native Firewall & Battery Guard):**
+> - **Hard Air-Gap Kernel (`MMI-SOVS32.121-56-47`):** Wireless/Connsys stacks (`WIRELESS`, `CFG80211`, `MAC80211`, `WLAN`, `BT`, `MTK_COMBO`, `GPS`, `FMRADIO`, `BTIF`, `BTCVSD`) are now **disabled at compile time** via [`kernel/configs/borag_airgap.fragment`](../kernel/configs/borag_airgap.fragment) (`SND_SOC_MT6357_ACCDET=y` built-in for 3.5 mm audio). The Connsys `.ko` unload details below remain preserved for the immutable rooted-with-radios fallback (`v2.0`, see [`BORAG-FALLBACK-RECOVERY.md`](BORAG-FALLBACK-RECOVERY.md)).
+> - **Bidirectional Kernel Firewall (`borag-firewall`):** Replaces `AFWall+` completely with `BORAG_OUT` (per-UID `xt_owner` default-DROP IPv4+IPv6, editable `/data/misc/borag/firewall.allow`, 0.21 s `list` audit) + `BORAG_IN` (stateful `conntrack` `RELATED,ESTABLISHED`, default-DROP unsolicited inbound, optional `allow-in <tcp|udp> <port>`).
+> - **Native Battery Health Guard (`borag-charge` + `BoragBattery` v1.0):** In-kernel TI `BQ25601` hardware bypass (`~0 mA` Idle), 80 % / 75 % hysteresis, 42 °C thermal cutoff, optional `VREG` cap, and 1-time 100 % calibration.
+> - **Rootless Pipeline Ready:** [`scripts/patch_system_sepolicy_noroot.py`](../scripts/patch_system_sepolicy_noroot.py) compiles cleanly under `/system/bin/secilc` (`borag_ctl` + `borag_keychain_app` + `borag_hidg_device`), with `boot_a-airgap-noroot.img` AVB-verified; Magisk v31.1 remains an optional convenience variant for development velocity.
+> - **Offline 2FA RTC Sync:** [`scripts/sync-borag-clock.sh`](../scripts/sync-borag-clock.sh) syncs UTC + timezone + hardware `/dev/rtc0` via ADB.
 
 - **Base preserved on `main`:** tag `v1.1-borag-minimal-base` (`1d14c71`) — generic de-Googled minimal Android 12 prototype.
 - **Branch purpose:** air-gapped, fail-closed Off-Grid Android 12 base on Motorola Moto E22 (`borag`, `XT2239-9`, `MT6765H`, kernel `4.19.191`) ready for USB-C hub Ethernet/peripherals and the upcoming USB HID Keychain (`CONFIG_USB_CONFIGFS_F_HID=y`).
