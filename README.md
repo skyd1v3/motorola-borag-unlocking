@@ -12,11 +12,24 @@ Workspace completo de ingeniería inversa, desbloqueo de bootloader, compilació
 
 ---
 
+## Bootanimation (Android 12 Easter Egg)
+
+<p align="center">
+  <img src="assets/bootanimation-preview.gif" alt="borag Android 12 Easter Egg Bootanimation" width="240" />
+</p>
+
+<p align="center">
+  <sub>Reconstrucción fiel a 720×1600 @ 30 fps del Easter Egg real de Android 12 (<code>PlatLogoActivity$BubblesDrawable</code> + vectores oficiales <code>clock_dial.xml</code>, <code>clock_hand_*.xml</code> y <code>platlogo.xml</code> extraídos del <code>framework.jar</code> / <code>framework-res.apk</code> stock de <code>borag</code>, 645 burbujas empaquetadas sin superposición). Reproducible con <a href="scripts/make_bootanimation_easter_egg.py"><code>scripts/make_bootanimation_easter_egg.py</code></a>.</sub>
+</p>
+
+---
+
 ## Estructura del Workspace
 
 ```text
 motorola-borag-unlocking/
 ├── HANDOFF.md                       # Registro histórico del desbloqueo inicial (Preloader/LK/proinfo)
+├── assets/                          # Preview animada de bootanimation, Powered by android PNG y descriptor HID
 ├── battery-app/                     # BoragBattery v1.0 (com.borag.battery) — Material You, 0 INTERNET
 ├── keychain-app/                    # BoragKeychain v2.3.1 (com.borag.keychain) — Inyector USB HID, 0 INTERNET
 ├── kernel/
