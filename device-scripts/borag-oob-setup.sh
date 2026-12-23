@@ -44,6 +44,15 @@ settings put secure location_mode 0 2>/dev/null || true
 /product/bin/borag-radios off >> /dev/kmsg 2>&1 || /product/bin/borag-radios off >/dev/null 2>&1 || true
 log_msg "Off-Grid mode enforced (sys.borag.radios=$(getprop sys.borag.radios))"
 
+# 1a. On compile-time Air-Gap kernels (# CONFIG_BT is not set), disable com.android.bluetooth
+#     so BluetoothManagerService never crash-loops on startup_timer_expired() every 10s.
+if zcat /proc/config.gz 2>/dev/null | grep -q "^# CONFIG_BT is not set"; then
+    settings put global bluetooth_on 0 2>/dev/null || true
+    settings put global ble_scan_always_enabled 0 2>/dev/null || true
+    pm disable-user --user 0 com.android.bluetooth >/dev/null 2>&1 || true
+    pm disable-user --user 0 com.android.bluetoothmidiservice >/dev/null 2>&1 || true
+fi
+
 # 1b. Enforce permanent outbound kernel firewall (default block-all IPv4/IPv6; user exceptions in /data/misc/borag/firewall.allow)
 if [ -x /product/bin/borag-firewall ]; then
     /product/bin/borag-firewall apply >/dev/null 2>&1 || true
